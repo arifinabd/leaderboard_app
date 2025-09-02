@@ -25,7 +25,7 @@ class UserQueryBloc extends Bloc<UserQueryEvent, UserQueryState> {
       await Future.delayed(const Duration(seconds: 1));
       List<User> dataUser = [];
 
-      final data = userList as List;
+      final data = userSingleList as List;
 
       for (final data in data) {
         dataUser.add(User.fromJson(data as Map<String, dynamic>));

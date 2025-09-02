@@ -18,14 +18,15 @@ class UserLoginQueryState with _$UserLoginQueryState {
   const factory UserLoginQueryState.error(String message) = _Error;
 }
 
-class UserLoginQueryBloc extends Bloc<UserLoginQueryEvent, UserLoginQueryState> {
+class UserLoginQueryBloc
+    extends Bloc<UserLoginQueryEvent, UserLoginQueryState> {
   UserLoginQueryBloc() : super(const UserLoginQueryState.initial()) {
     on<_Fetch>((event, emit) async {
       emit(const UserLoginQueryState.loading());
       await Future.delayed(const Duration(seconds: 1));
       List<User> dataUser = [];
 
-      final data = userLogin as List;
+      final data = userSingle as List;
 
       for (final data in data) {
         dataUser.add(User.fromJson(data as Map<String, dynamic>));

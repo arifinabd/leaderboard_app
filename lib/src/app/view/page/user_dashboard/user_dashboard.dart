@@ -31,10 +31,6 @@ class UserDashboardPage extends StatefulWidget {
         BlocProvider<TypeQueryBloc>(
           create: (_) => TypeQueryBloc()..add(const TypeQueryEvent.fetch()),
         ),
-        BlocProvider<UserLoginQueryBloc>(
-          create: (_) =>
-              UserLoginQueryBloc()..add(const UserLoginQueryEvent.fetch()),
-        ),
       ],
       child: const UserDashboardPage._(),
     );
@@ -53,7 +49,6 @@ class _UserDashboardPageState extends State<UserDashboardPage>
 
   @override
   Widget build(BuildContext context) {
-    // final top3 = userList.take(3).toList();
     return Scaffold(
       backgroundColor: const Color(0xFF7B61FF),
       appBar: AppBar(
@@ -140,27 +135,37 @@ class _UserDashboardPageState extends State<UserDashboardPage>
                     ],
                   ),
                   const SizedBox(height: 12),
-                  CardUserLogin.prepare(),
-                  const SizedBox(height: 12),
-                  state.maybeWhen(
-                    orElse: () => const SizedBox.shrink(),
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
-                    loaded: (users) => _buildPodium(users.take(3).toList()),
+                  CardUserLogin.prepare(
+                    type: selectedType,
+                    key: Key(selectedType),
                   ),
-                  const SizedBox(height: 100),
-                  state.maybeWhen(
-                    orElse: () => const SizedBox.shrink(),
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
-                    loaded: (users) => Center(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          showParticipant(context: context, userList: users);
-                        },
-                        child: const Text("Show Participant"),
+                  const SizedBox(height: 12),
+                  Column(
+                    children: [
+                      state.maybeWhen(
+                        orElse: () => const SizedBox.shrink(),
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        loaded: (users) => _buildPodium(users.take(3).toList()),
                       ),
-                    ),
+                      const SizedBox(height: 100),
+                      state.maybeWhen(
+                        orElse: () => const SizedBox.shrink(),
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        loaded: (users) => Center(
+                          child: ElevatedButton(
+                            onPressed: () {
+                              showParticipant(
+                                context: context,
+                                userSingleList: users,
+                              );
+                            },
+                            child: const Text("Show Participant"),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -184,7 +189,7 @@ class _UserDashboardPageState extends State<UserDashboardPage>
   }
 
   Future<String?> showParticipant({
-    required List<User> userList,
+    required List<User> userSingleList,
     required BuildContext context,
   }) async {
     return await showSheet<String>(
@@ -209,9 +214,9 @@ class _UserDashboardPageState extends State<UserDashboardPage>
                     vertical: 10,
                   ),
 
-                  itemCount: userList.length,
+                  itemCount: userSingleList.length,
                   itemBuilder: (context, index) {
-                    final player = userList[index];
+                    final player = userSingleList[index];
                     return ParticipantTile(player: player);
                   },
                   separatorBuilder: (context, index) =>
