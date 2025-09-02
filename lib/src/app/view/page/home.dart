@@ -117,8 +117,6 @@ class _HomePageState extends State<HomePage> {
               MaterialPageRoute(
                 builder: (context) {
                   return UserDashboardPage.prepare();
-                  // return LeaderboardSinglePodiumPage();
-                  // return const SlidingUpPanelExample();
                 },
               ),
             );

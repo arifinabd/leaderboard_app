@@ -3,13 +3,19 @@ import 'package:leaderboard_app/src/app/model/user.dart';
 
 class PodiumWidget extends StatelessWidget {
   const PodiumWidget({
-    required this.user,
+    required this.image,
+    required this.userName,
+    required this.userPoints,
+    required this.userRank,
     required this.rank,
     required this.height,
     super.key,
   });
 
-  final User user;
+  final Widget image;
+  final String userName;
+  final int userPoints;
+  final int userRank;
   final int rank;
   final double height;
 
@@ -18,12 +24,30 @@ class PodiumWidget extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        CircleAvatar(radius: 28, backgroundImage: NetworkImage(user.image)),
+        image,
         const SizedBox(height: 4),
-        Text(user.name, style: const TextStyle(color: Colors.white)),
         Text(
-          "${user.points} Pts",
-          style: const TextStyle(color: Colors.white, fontSize: 12),
+          userName,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Container(
+          margin: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            "$userPoints Pts",
+            style: const TextStyle(
+              color: Color(0xFF7B61FF),
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
         const SizedBox(height: 6),
         Container(
@@ -35,7 +59,7 @@ class PodiumWidget extends StatelessWidget {
           ),
           alignment: Alignment.topCenter,
           child: Text(
-            "$rank",
+            userRank.toString(),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 50,

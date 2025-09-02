@@ -90,15 +90,15 @@ final List<Map<String, dynamic>> userSingleList = [
 
 final List<Map<String, dynamic>> userGanda = [
   {
-    "rank": 14,
-    "name_one": "Eko",
-    "name_two": "Doni",
-    "username_one": "@eko",
-    "username_two": "@doni",
-    "points": 95,
-    "image_one": "https://i.pravatar.cc/100?img=35",
-    "image_two": "https://i.pravatar.cc/100?img=36",
-    "trend": "up",
+    "rank": 19,
+    "name_one": "Lila",
+    "name_two": "Nora",
+    "username_one": "@lila",
+    "username_two": "@nora",
+    "points": 40,
+    "image_one": "https://i.pravatar.cc/100?img=45",
+    "image_two": "https://i.pravatar.cc/100?img=46",
+    "trend": "down",
   },
 ];
 

@@ -124,7 +124,11 @@ class _CardUserLoginState extends State<CardUserLogin> {
             ),
             child: Text(
               "$points Pts",
-              style: const TextStyle(color: Colors.white, fontSize: 12),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],

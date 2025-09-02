@@ -20,7 +20,7 @@ class _BackgroundPageState extends State<BackgroundPage>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 3),
-    )..repeat(reverse: false); // loop terus
+    )..repeat(reverse: false);
 
     _animation = Tween<double>(
       begin: 0.0,
