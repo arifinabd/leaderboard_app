@@ -6,8 +6,10 @@ import 'package:leaderboard_app/src/app/bloc/type_query/type_query_bloc.dart';
 import 'package:leaderboard_app/src/app/bloc/user_login_query/user_login_query_bloc.dart';
 import 'package:leaderboard_app/src/app/bloc/user_query/user_query_bloc.dart';
 import 'package:leaderboard_app/src/app/model/user.dart';
-import 'package:leaderboard_app/src/app/util/show_buttom_sheet.dart';
+import 'package:leaderboard_app/src/app/util/show_bottom_sheet.dart';
+import 'package:leaderboard_app/src/app/view/page/user_dashboard/widget/card_user_login.dart';
 import 'package:leaderboard_app/src/app/view/page/user_dashboard/widget/podium.dart';
+import 'package:leaderboard_app/src/app/view/page/user_dashboard/widget/tile_participant.dart';
 import 'package:leaderboard_app/src/app/view/widget/animated_background.dart';
 import 'package:leaderboard_app/src/app/view/widget/drop_down.dart';
 
@@ -42,7 +44,8 @@ class UserDashboardPage extends StatefulWidget {
   State<UserDashboardPage> createState() => _UserDashboardPageState();
 }
 
-class _UserDashboardPageState extends State<UserDashboardPage> {
+class _UserDashboardPageState extends State<UserDashboardPage>
+    with TickerProviderStateMixin {
   String selectedSport = "Tenis Meja";
   String selectedType = "Tunggal";
   String selectedCity = "Surabaya";
@@ -137,123 +140,7 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
                     ],
                   ),
                   const SizedBox(height: 12),
-
-                  // User card
-                  BlocBuilder<UserLoginQueryBloc, UserLoginQueryState>(
-                    builder: (context, state) {
-                      return state.maybeWhen(
-                        orElse: () => SizedBox.shrink(),
-                        loading: () => const CircularProgressIndicator(),
-                        loaded: (user) {
-                          final data = user[0];
-                          return Stack(
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.only(top: 60),
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF6A4DFF),
-                                  // borderRadius: BorderRadius.circular(12),
-                                  borderRadius: const BorderRadius.only(
-                                    bottomLeft: Radius.circular(12),
-                                    bottomRight: Radius.circular(12),
-                                  ),
-                                ),
-                                child: Column(
-                                  children: [
-                                    SizedBox(height: 10),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            "Kamu ada di peringkat #${data.rank}, bagikan yuk!",
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ),
-                                        Icon(
-                                          Icons.share,
-                                          color: Colors.white,
-                                          size: 14,
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        CircleAvatar(
-                                          radius: 22,
-                                          backgroundImage: NetworkImage(
-                                            data.image,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                data.name,
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                              Text(
-                                                data.username,
-                                                style: TextStyle(
-                                                  color: Colors.grey,
-                                                  fontSize: 13,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Container(
-                                          margin: const EdgeInsets.only(top: 8),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 4,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFF7B61FF),
-                                            borderRadius: BorderRadius.circular(
-                                              8,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            "${data.points} Pts",
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                    },
-                  ),
-
+                  CardUserLogin.prepare(),
                   const SizedBox(height: 12),
                   state.maybeWhen(
                     orElse: () => const SizedBox.shrink(),
@@ -261,7 +148,7 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
                         const Center(child: CircularProgressIndicator()),
                     loaded: (users) => _buildPodium(users.take(3).toList()),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 100),
                   state.maybeWhen(
                     orElse: () => const SizedBox.shrink(),
                     loading: () =>
@@ -301,6 +188,7 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
     required BuildContext context,
   }) async {
     return await showSheet<String>(
+      vsync: this,
       context: context,
       child: Container(
         height: MediaQuery.of(context).size.height * 0.5,
@@ -324,31 +212,7 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
                   itemCount: userList.length,
                   itemBuilder: (context, index) {
                     final player = userList[index];
-                    return ListTile(
-                      leading: CircleAvatar(
-                        backgroundImage: NetworkImage(player.image),
-                      ),
-                      title: Text(player.name),
-                      subtitle: Text(player.name),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            "${player.points} Pts",
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          const SizedBox(width: 6),
-                          Icon(
-                            player.trend == Trend.up
-                                ? Icons.arrow_drop_up
-                                : Icons.arrow_drop_down,
-                            color: player.trend == Trend.up
-                                ? Colors.green
-                                : Colors.red,
-                          ),
-                        ],
-                      ),
-                    );
+                    return ParticipantTile(player: player);
                   },
                   separatorBuilder: (context, index) =>
                       const SizedBox(height: 7),
